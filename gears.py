@@ -35,3 +35,11 @@ class Train:
     @property
     def span(self):
         return self.centres[-1]
+
+    @property
+    def reduction(self):
+        return Fraction(self.teeth[-1], self.teeth[0])
+
+    @property
+    def gain(self):
+        return (-1) ** (len(self.teeth) - 1) / self.reduction
