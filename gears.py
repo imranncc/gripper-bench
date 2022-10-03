@@ -23,3 +23,15 @@ class Train:
     @property
     def diameters(self):
         return tuple(self.module_mm * z for z in self.teeth)
+
+    @property
+    def centres(self):
+        points = [Fraction(0)]
+        sizes = self.diameters
+        for a, b in zip(sizes, sizes[1:]):
+            points.append(points[-1] + Fraction(a + b, 2))
+        return tuple(points)
+
+    @property
+    def span(self):
+        return self.centres[-1]
