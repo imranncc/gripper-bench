@@ -10,6 +10,16 @@ class Pitch(unittest.TestCase):
         self.assertEqual(t.centres, (0,F(41,4),F(51,2)))
         self.assertEqual(t.span, F(51,2))
 
+    def test_module_scales_only_geometry(self):
+        a = Train((13,17,23), F(1,4))
+        b = Train(a.teeth, 1)
+        self.assertEqual(4*a.span,b.span)
+        self.assertEqual(a.gain,b.gain)
+
+    def test_direct_and_idler(self):
+        self.assertEqual(Train((17,23),1).gain,F(-17,23))
+        self.assertEqual(Train((17,9,23),1).gain,F(17,23))
+
     def test_reject_invalid(self):
         for teeth,m in [((1,),1), ((12,True),1), ((0,2),1), ((3,5),0.5), ((1,2),-1)]:
             with self.assertRaises(ValueError):
