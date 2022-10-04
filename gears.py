@@ -43,3 +43,13 @@ class Train:
     @property
     def gain(self):
         return (-1) ** (len(self.teeth) - 1) / self.reduction
+
+
+def cascade(*trains):
+    """Signed output per input turn for one or more coupled stages."""
+    if not trains or not all(isinstance(t, Train) for t in trains):
+        raise ValueError("supply at least one train")
+    ratio = Fraction(1)
+    for train in trains:
+        ratio *= train.gain
+    return ratio

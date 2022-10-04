@@ -25,6 +25,12 @@ class Pitch(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Train(teeth,m)
 
+    def test_multi_stage_speed(self):
+        from gears import cascade
+        stages = (Train((13,17),1), Train((17,23),1), Train((23,26),1))
+        self.assertEqual(120*cascade(*stages), -60)
+        with self.assertRaises(ValueError):
+            cascade()
 
     def test_pitch_units(self):
         self.assertEqual(Train((20,21,40), F(1,2)).diameters, (10,F(21,2),20))
