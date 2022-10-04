@@ -34,3 +34,10 @@ class Pitch(unittest.TestCase):
 
     def test_pitch_units(self):
         self.assertEqual(Train((20,21,40), F(1,2)).diameters, (10,F(21,2),20))
+
+    def test_inverse_idler(self):
+        from gears import idler_for
+        self.assertEqual(idler_for(20,40,F(1,2),33).teeth, (20,36,40))
+        for span in (F(131,4), 15):
+            with self.assertRaises(ValueError):
+                idler_for(20,40,F(1,2),span)

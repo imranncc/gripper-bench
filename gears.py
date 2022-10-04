@@ -53,3 +53,12 @@ def cascade(*trains):
     for train in trains:
         ratio *= train.gain
     return ratio
+
+
+def idler_for(driver, driven, module, span):
+    """Solve the one-idler layout without rounding to a nearby catalogue size."""
+    endpoints = Train((driver, driven), module)
+    count = (positive(span) - endpoints.span) / module
+    if count <= 0 or count.denominator != 1:
+        raise ValueError("no exact single idler")
+    return Train((driver, int(count), driven), module)
