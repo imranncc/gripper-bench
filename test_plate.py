@@ -6,6 +6,16 @@ from plate import Plate
 
 class Drawing(unittest.TestCase):
 
+    def test_thin_web(self):
+        Plate(spacing=74)
+        with self.assertRaisesRegex(ValueError, "hole web"):
+            Plate(spacing=74.01)
+
+    def test_edge(self):
+        Plate(height=10)
+        with self.assertRaisesRegex(ValueError, "edge web"):
+            Plate(height=9.9)
+
     def test_invalid(self):
         for x in (False, 0, -4, float("nan"), float("inf")):
             with self.assertRaises(ValueError):
