@@ -18,6 +18,12 @@ class Plate:
     def __post_init__(self):
         if not all(number(x) and x > 0 for x in vars(self).values()):
             raise ValueError("invalid plate dimensions")
+        for _, x, y, r in self.holes:
+            if min(x, self.width - x, y, self.height - y) - r < 2:
+                raise ValueError("edge web below 2 mm")
+        for a, b in combinations(self.holes, 2):
+            if math.dist(a[1:3], b[1:3]) - a[3] - b[3] < 2:
+                raise ValueError("hole web below 2 mm")
 
     @property
     def holes(self):
