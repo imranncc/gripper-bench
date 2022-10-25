@@ -32,3 +32,20 @@ class Plate:
         return (("MOUNT", 6, mid, 2), ("PIVOT", x, mid, self.bore / 2),
                 ("PIVOT", self.width - x, mid, self.bore / 2),
                 ("MOUNT", self.width - 6, mid, 2))
+
+
+def dxf(plate):
+    pairs = [(0, "SECTION"), (2, "HEADER"), (9, "$INSUNITS"), (70, 4),
+             (0, "ENDSEC"), (0, "SECTION"), (2, "ENTITIES")]
+    w, h = plate.width, plate.height
+    corners = [(0, 0), (w, 0), (w, h), (0, h), (0, 0)]
+    for (x, y), (u, v) in zip(corners, corners[1:]):
+        pairs.extend([(0, "LINE"), (8, "OUTLINE"), (10, x), (20, y), (11, u), (21, v)])
+    for layer, x, y, radius in plate.holes:
+        pairs.extend([(0, "CIRCLE"), (8, layer), (10, x), (20, y), (40, radius)])
+    pairs.extend([(0, "ENDSEC"), (0, "EOF")])
+    return "".join(f"{key}\n{value}\n" for key, value in pairs)
+
+
+if __name__ == "__main__":
+    print(dxf(Plate()), end="")
