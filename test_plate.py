@@ -42,3 +42,11 @@ class Drawing(unittest.TestCase):
     def test_pattern(self):
         p = Plate(width=110)
         self.assertEqual([h[1] for h in p.holes], [6,22,88,104])
+
+    def test_two_holes_can_drift(self):
+        from plate import web_budget
+        self.assertEqual(web_budget(Plate(spacing=72),0.25,0.25),2)
+        self.assertLess(web_budget(Plate(spacing=72),0.26,0.25),2)
+        self.assertEqual(web_budget(Plate(),0,0),4)
+        with self.assertRaises(ValueError):
+            web_budget(Plate(),-1,0)
