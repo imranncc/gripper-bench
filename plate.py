@@ -49,3 +49,15 @@ def dxf(plate):
 
 if __name__ == "__main__":
     print(dxf(Plate()), end="")
+
+
+def web_budget(plate, centre_error, radius_error):
+    """Smallest web with independent radial centre and radius error bounds."""
+    if not all(number(x) and x >= 0 for x in (centre_error, radius_error)):
+        raise ValueError("nonnegative radial bounds required")
+    loss = centre_error + radius_error
+    edge = min(min(x, plate.width-x, y, plate.height-y) - r
+               for _, x, y, r in plate.holes) - loss
+    pair = min(math.dist(a[1:3],b[1:3]) - a[3] - b[3]
+               for a,b in combinations(plate.holes,2)) - 2*loss
+    return min(edge, pair)
