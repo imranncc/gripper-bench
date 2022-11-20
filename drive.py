@@ -20,3 +20,13 @@ class Drive:
     def gains(self):
         return (cascade(self.common, self.left),
                 cascade(self.common, self.right))
+
+    def check(self, plate, target=4, input_span=Fraction(27, 2)):
+        if self.common.span != positive(input_span):
+            raise ValueError("input span")
+        if any(self.margins(plate)):
+            raise ValueError("pivot spacing")
+        expected = 1 / positive(target)
+        if self.gains() != (expected, -expected):
+            raise ValueError("incorrect reduction or direction")
+        return self.gains()
