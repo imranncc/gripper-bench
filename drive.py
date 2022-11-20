@@ -16,3 +16,7 @@ class Drive:
         # One branch runs each way from the midpoint of the pivots.
         required = Fraction(str(plate.spacing)) / 2
         return (self.left.span - required, self.right.span - required)
+
+    def gains(self):
+        return (cascade(self.common, self.left),
+                cascade(self.common, self.right))
