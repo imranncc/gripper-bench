@@ -1,0 +1,18 @@
+"""A common reduction feeding two output trains in separate planes."""
+from dataclasses import dataclass
+from fractions import Fraction
+
+from gears import Train, positive, cascade
+from plate import Plate
+
+
+@dataclass(frozen=True)
+class Drive:
+    common: Train = Train((18, 36), Fraction(1, 2))
+    left: Train = Train((20, 18, 18, 40), Fraction(1, 2))
+    right: Train = Train((20, 36, 40), Fraction(1, 2))
+
+    def margins(self, plate):
+        # One branch runs each way from the midpoint of the pivots.
+        required = Fraction(str(plate.spacing)) / 2
+        return (self.left.span - required, self.right.span - required)
