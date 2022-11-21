@@ -34,3 +34,9 @@ class Branches(unittest.TestCase):
 
     def test_signed_shaft_turns(self):
         self.assertEqual(Drive().gains(), (F(1,4),F(-1,4)))
+
+    def test_candidate_screen(self):
+        drive = Drive()
+        self.assertEqual(drive.alternatives(Plate(), [drive.left,drive.right,drive.common]),
+                         ("incorrect reduction or direction","fits","pivot spacing"))
+        self.assertEqual(drive.right.teeth, (20,36,40))

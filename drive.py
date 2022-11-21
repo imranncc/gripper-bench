@@ -30,3 +30,19 @@ class Drive:
         if self.gains() != (expected, -expected):
             raise ValueError("incorrect reduction or direction")
         return self.gains()
+
+    def alternatives(self, plate, candidates):
+        """Screen proposed right branches without changing this drive."""
+        from dataclasses import replace
+        report = []
+        for candidate in candidates:
+            if not isinstance(candidate, Train):
+                raise ValueError("expected right-hand trains")
+            option = replace(self, right=candidate)
+            try:
+                option.check(plate)
+            except ValueError as error:
+                report.append(str(error))
+            else:
+                report.append("fits")
+        return tuple(report)
