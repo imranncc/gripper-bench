@@ -11,3 +11,7 @@ Run `python3 -B -m examples.pitch`. A half-millimetre module and a 21-tooth idle
 ![Pivot plate](cad/layout.svg)
 
 Inspect [the DXF](cad/plate.dxf) or run `python3 -B plate.py` to print it. [Plate dimensions](docs/plate.md) explain the web checks.
+
+## Compare the outputs
+
+Run `python3 -B -m examples.drive`. Both paths fit 33 mm. The [drive check](docs/drive.md) requires signed gains of +¼ and −¼. Try replacing the left path with the right. The spacing stays correct, but the jaws lose opposing motion.

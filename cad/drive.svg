@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" role="img" aria-labelledby="t">
+<title id="t">Three separate pitch circle planes aligned to the shared shaft</title>
+<rect width="900" height="580" fill="#0e2335"/>
+<g font-family="sans-serif" fill="#ebf6f6">
+<text x="40" y="38" font-size="22" font-weight="bold">Drive  /  Three planes</text>
+<text x="860" y="38" text-anchor="end" font-size="15" fill="#a2c2d5">COUNTS INSIDE PITCH CIRCLES</text>
+<path d="M450 60V510 M186 214V510 M714 214V510" stroke="#7096ad" stroke-dasharray="5 5"/>
+
+<text x="40" y="150" font-size="18">01   Common</text>
+<circle cx="342" cy="145" r="36" stroke="#60e2c3" fill="#173d51" stroke-width="2"/><text x="342" y="151" text-anchor="middle" font-size="17">18</text>
+<circle cx="450" cy="145" r="72" stroke="#ffbc6d" fill="#173d51" stroke-width="2"/><text x="450" y="151" text-anchor="middle" font-size="17">36</text>
+<text x="670" y="293" font-size="18">02   Left</text>
+<circle cx="450" cy="288" r="40" stroke="#60e2c3" fill="#173d51" stroke-width="2"/><text x="450" y="294" text-anchor="middle" font-size="17">20</text>
+<circle cx="374" cy="288" r="36" stroke="#ffbc6d" fill="#173d51" stroke-width="2"/><text x="374" y="294" text-anchor="middle" font-size="17">18</text>
+<circle cx="302" cy="288" r="36" stroke="#60e2c3" fill="#173d51" stroke-width="2"/><text x="302" y="294" text-anchor="middle" font-size="17">18</text>
+<circle cx="186" cy="288" r="80" stroke="#ffbc6d" fill="#173d51" stroke-width="2"/><text x="186" y="294" text-anchor="middle" font-size="17">40</text>
+<text x="40" y="470" font-size="18">03   Right</text>
+<circle cx="450" cy="465" r="40" stroke="#60e2c3" fill="#173d51" stroke-width="2"/><text x="450" y="471" text-anchor="middle" font-size="17">20</text>
+<circle cx="562" cy="465" r="72" stroke="#ffbc6d" fill="#173d51" stroke-width="2"/><text x="562" y="471" text-anchor="middle" font-size="17">36</text>
+<circle cx="714" cy="465" r="80" stroke="#60e2c3" fill="#173d51" stroke-width="2"/><text x="714" y="471" text-anchor="middle" font-size="17">40</text>
+<text x="450" y="60" text-anchor="middle" fill="#a2c2d5" font-size="14">Shared shaft</text>
+<text x="40" y="562" font-size="15" fill="#a2c2d5">Pivot centres   17 / 83 mm    ·    Branch input   50 mm    ·    Module   0.5 mm</text>
+</g></svg>
