@@ -22,3 +22,8 @@ class Jaws:
         if not number(angle) or not 0 <= angle <= 90:
             raise ValueError("outside travel")
         return self.plate.spacing - 2 * (self.radius + self.length * sin(radians(angle)))
+
+    def contact(self, width):
+        if not number(width) or not self.gap(90) <= width <= self.gap(0):
+            raise ValueError("width outside travel")
+        return degrees(asin(min(1, (self.gap(0) - width) / (2 * self.length))))
