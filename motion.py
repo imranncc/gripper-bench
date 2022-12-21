@@ -27,3 +27,9 @@ class Jaws:
         if not number(width) or not self.gap(90) <= width <= self.gap(0):
             raise ValueError("width outside travel")
         return degrees(asin(min(1, (self.gap(0) - width) / (2 * self.length))))
+
+    def tips(self, angle):
+        self.gap(angle)
+        dx = self.length * sin(radians(angle))
+        y = self.plate.height / 2 + self.length * cos(radians(angle))
+        return ((self.plate.holes[1][1] + dx, y), (self.plate.holes[2][1] - dx, y))
