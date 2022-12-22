@@ -48,3 +48,9 @@ class Sweep(unittest.TestCase):
         self.assertAlmostEqual(Jaws().contact(30),30)
         with self.assertRaises(ValueError):
             Jaws().contact(61)
+
+    def test_limiting_post(self):
+        posts = [(17,50,1),(83,47,1),(17,47,1)]
+        self.assertEqual(Jaws().limiting_post(posts,90,1.25), (1,-0.25))
+        with self.assertRaises(ValueError):
+            Jaws().limiting_post([],90)
