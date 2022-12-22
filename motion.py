@@ -52,3 +52,13 @@ class Jaws:
             if 0 <= atan2(u, v) <= radians(stop):
                 best = min(best, max(0, hypot(u, v) - self.length))
         return best - self.radius - radius
+
+    def limiting_post(self, posts, stop, uncertainty=0):
+        """Return the first tightest post and its conservative clearance."""
+        if not number(uncertainty) or uncertainty < 0:
+            raise ValueError("invalid uncertainty")
+        margins = [self.clearance(post,stop)-uncertainty for post in posts]
+        if not margins:
+            raise ValueError("no posts")
+        index = min(range(len(margins)), key=margins.__getitem__)
+        return index, margins[index]

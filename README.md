@@ -15,3 +15,9 @@ Inspect [the DXF](cad/plate.dxf) or run `python3 -B plate.py` to print it. [Plat
 ## Compare the outputs
 
 Run `python3 -B -m examples.drive`. Both paths fit 33 mm. The [drive check](docs/drive.md) requires signed gains of +¼ and −¼. Try replacing the left path with the right. The spacing stays correct, but the jaws lose opposing motion.
+
+## Check the middle of the stroke
+
+![A post that intersects the moving jaw](cad/stroke.svg)
+
+Run `python3 -B -m examples.sweep`. A 2 mm post at (32, 27) looks clear in both end poses. Within the stroke it overlaps by 4 mm. Moving the post to (17, 50) leaves 4 mm clearance. [Motion model](docs/motion.md) derives the continuous check.
