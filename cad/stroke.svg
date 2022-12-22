@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="t d">
+<title id="t">A post between two clear endpoint poses</title>
+<desc id="d">Left pivot at 17,12. A post at 32,27 intersects a 45 degree link. The right link mirrors the motion.</desc>
+<rect width="900" height="460" fill="#0e2335"/>
+<g font-family="sans-serif" fill="#ebf6f6">
+<text x="50" y="42" font-size="22" font-weight="bold">02  /  What the endpoints miss</text>
+<text x="850" y="42" text-anchor="end" fill="#a2c2d5" font-size="15">PLAN   ·   0° TO 90°</text>
+<g transform="translate(50 448) scale(8 -8)">
+<path d="M17 12V42 A30 30 0 0 1 47 12Z M83 12V42 A30 30 0 0 0 53 12Z" fill="#1c4052"/>
+<g fill="none" stroke-linecap="round" stroke-width="6">
+<path d="M17 12V42 M83 12V42" stroke="#39607a"/>
+<path d="M17 12H47 M83 12H53" stroke="#537287"/>
+<path d="M17 12l21.2132 21.2132 M83 12l-21.2132 21.2132" stroke="#60e2c3"/>
+</g>
+<circle cx="17" cy="12" r="1.25" fill="#0e2335"/><circle cx="83" cy="12" r="1.25" fill="#0e2335"/>
+<circle cx="32" cy="27" r="1" fill="#ff714d" stroke="#0e2335" stroke-width=".3"/>
+<path d="M32 27L40 27H46" stroke="#ffbc6d" stroke-width=".2" fill="none"/>
+</g>
+<g font-size="16" text-anchor="middle">
+<text x="450" y="111">Open gap 60 mm</text><text x="450" y="163" fill="#60e2c3">45°</text>
+<text x="460" y="237" fill="#ffbc6d">Post Ø2</text>
+<text x="450" y="308">Tips meet at 90°</text>
+<text x="450" y="422" fill="#a2c2d5">Both endpoints clear the post by 11 mm. The middle pose overlaps it by 4 mm.</text>
+</g></g></svg>
