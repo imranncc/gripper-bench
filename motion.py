@@ -33,3 +33,22 @@ class Jaws:
         dx = self.length * sin(radians(angle))
         y = self.plate.height / 2 + self.length * cos(radians(angle))
         return ((self.plate.holes[1][1] + dx, y), (self.plate.holes[2][1] - dx, y))
+
+    def clearance(self, obstacle, stop):
+        """Minimum signed distance to a circular post during the entire stroke."""
+        self.gap(stop)
+        x, y, radius = obstacle
+        if not all(map(number, obstacle)) or radius < 0:
+            raise ValueError("invalid post")
+        best = float("inf")
+        for sign, (_, px, py, _) in zip((1, -1), self.plate.holes[1:3]):
+            u, v = sign * (x - px), y - py
+            # The swept centreline is a filled sector. Compare both rays
+            # and the outer arc when the point lies inside the angular range.
+            for angle in (0, radians(stop)):
+                a, b = sin(angle), cos(angle)
+                reach = min(self.length, max(0, u * a + v * b))
+                best = min(best, hypot(u - reach * a, v - reach * b))
+            if 0 <= atan2(u, v) <= radians(stop):
+                best = min(best, max(0, hypot(u, v) - self.length))
+        return best - self.radius - radius
