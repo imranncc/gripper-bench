@@ -14,3 +14,9 @@ def travel_ms(drive, jaws, width, rpm):
     angle = round(jaws.contact(width), 9)
     turns = Fraction(str(angle)) / 360
     return turns * 60000 / (positive(rpm) * gain)
+
+
+def tip_path(jaws, step):
+    if type(step) is not int or step < 1 or 90 % step:
+        raise ValueError("step must divide 90 degrees")
+    return [(a, jaws.tips(a)) for a in range(0,91,step)]
