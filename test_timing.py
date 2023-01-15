@@ -30,3 +30,9 @@ class Timing(unittest.TestCase):
         self.assertEqual(motor_rpm(Drive(),Jaws().plate,25,12),500)
         with self.assertRaises(ValueError):
             motor_rpm(Drive(),Jaws().plate,25,0)
+
+    def test_observed_range(self):
+        from timing import duration_band
+        self.assertEqual(duration_band(Drive(),Jaws(),30,[(25,36),(25,12),(25,18)]), (40,120))
+        with self.assertRaises(ValueError):
+            duration_band(Drive(),Jaws(),30,[])
