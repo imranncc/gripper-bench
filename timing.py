@@ -29,3 +29,13 @@ def duration_band(drive, jaws, width, observations):
     if not times:
         raise ValueError("missing calibration")
     return min(times), max(times)
+
+
+def deadline_status(band, deadline):
+    low, high = band
+    if positive(low) > positive(high):
+        raise ValueError("reversed interval")
+    limit = positive(deadline)
+    if low >= limit:
+        return "late"
+    return "mixed" if high >= limit else "within"

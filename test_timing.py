@@ -36,3 +36,9 @@ class Timing(unittest.TestCase):
         self.assertEqual(duration_band(Drive(),Jaws(),30,[(25,36),(25,12),(25,18)]), (40,120))
         with self.assertRaises(ValueError):
             duration_band(Drive(),Jaws(),30,[])
+
+    def test_interval_deadline(self):
+        from timing import deadline_status
+        self.assertEqual(deadline_status((40,119),120), "within")
+        self.assertEqual(deadline_status((40,120),120), "mixed")
+        self.assertEqual(deadline_status((120,130),120), "late")
