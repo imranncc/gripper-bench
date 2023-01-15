@@ -21,3 +21,7 @@ Run `python3 -B -m examples.drive`. Both paths fit 33 mm. The [drive check](docs
 ![A post that intersects the moving jaw](cad/stroke.svg)
 
 Run `python3 -B -m examples.sweep`. A 2 mm post at (32, 27) looks clear in both end poses. Within the stroke it overlaps by 4 mm. Moving the post to (17, 50) leaves 4 mm clearance. [Motion model](docs/motion.md) derives the continuous check.
+
+## Estimate a stroke
+
+Run `python3 -B -m examples.timing` to inspect the mirrored tip coordinates and the [calibration](docs/timing.md). A 30° stroke takes a nominal 40 ms. Arrival still needs evidence.
