@@ -20,3 +20,12 @@ def tip_path(jaws, step):
     if type(step) is not int or step < 1 or 90 % step:
         raise ValueError("step must divide 90 degrees")
     return [(a, jaws.tips(a)) for a in range(0,91,step)]
+
+
+def duration_band(drive, jaws, width, observations):
+    """Observed extrema only. Never infer a distribution from sparse counts."""
+    times = [travel_ms(drive,jaws,width,motor_rpm(drive,jaws.plate,*sample))
+             for sample in observations]
+    if not times:
+        raise ValueError("missing calibration")
+    return min(times), max(times)
