@@ -13,3 +13,8 @@ class Capture(unittest.TestCase):
         self.assertEqual(f.clock_fault(f.Reading(120,30,0),100,0),"timeout")
         self.assertEqual(f.clock_fault(f.Reading(30,0,0),4,0),"clock")
         self.assertIsNone(f.clock_fault(f.Reading(30,0,0),5,0))
+
+    def test_motion_precedence(self):
+        self.assertEqual(f.motion_fault(f.Reading(0,32,400),30,20,1),"current")
+        self.assertEqual(f.motion_fault(f.Reading(0,32,399),30,20,1),"overshoot")
+        self.assertEqual(f.motion_fault(f.Reading(0,21,10),0,20,-1),"reversal")
