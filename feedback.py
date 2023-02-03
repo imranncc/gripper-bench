@@ -39,3 +39,41 @@ def motion_fault(row, target, extreme, direction):
     if direction * (extreme - row.angle) > 0.5:
         return "reversal"
     return None
+
+
+@dataclass(frozen=True)
+class Verdict:
+    reason: str
+    ms: int
+    events: tuple[str, ...]
+
+    @property
+    def reached(self):
+        return self.reason == "settled"
+
+
+def stroke(start, target, readings):
+    if not all(number(x) and 0 <= x <= 90 for x in (start, target)) or abs(target-start) <= 1:
+        raise ValueError("stroke needs distinct angles within travel")
+    direction = 1 if target > start else -1
+    action = "close" if direction == 1 else "open"
+    last = None
+    settled = 0
+    extreme = start
+
+    def stop(reason, ms):
+        return Verdict(reason, ms, (action, "off") if last is not None else ("off",))
+
+    for row in readings:
+        fault = clock_fault(row, last, start) or motion_fault(row, target, extreme, direction)
+        if fault:
+            if fault == "invalid":
+                return stop(fault, 0 if last is None else last)
+            return stop(fault, row.ms)
+        if direction * (row.angle - extreme) > 0:
+            extreme = row.angle
+        last = row.ms
+        settled = settled + 1 if abs(target - row.angle) <= 0.5 else 0
+        if settled == 2:
+            return stop("settled", row.ms)
+    return stop("incomplete", 0 if last is None else last)
