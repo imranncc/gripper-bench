@@ -28,3 +28,14 @@ def clock_fault(row, last, start):
     elif not 0 < row.ms - last <= 25:
         return "clock"
     return "timeout" if row.ms >= DEADLINE_MS else None
+
+
+def motion_fault(row, target, extreme, direction):
+    """Classify a validated sample against the furthest accepted position."""
+    if row.current_ma >= 400:
+        return "current"
+    if direction * (row.angle - target) > 0.5:
+        return "overshoot"
+    if direction * (extreme - row.angle) > 0.5:
+        return "reversal"
+    return None
