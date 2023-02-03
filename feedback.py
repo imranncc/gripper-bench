@@ -77,3 +77,10 @@ def stroke(start, target, readings):
         if settled == 2:
             return stop("settled", row.ms)
     return stop("incomplete", 0 if last is None else last)
+
+
+def inspect_capture(start, target, rows):
+    """Count records after termination, including repeated timestamps."""
+    source = iter(rows)
+    verdict = stroke(start,target,source)
+    return verdict, sum(1 for _ in source)
