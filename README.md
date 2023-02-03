@@ -25,3 +25,7 @@ Run `python3 -B -m examples.sweep`. A 2 mm post at (32, 27) looks clear in both 
 ## Estimate a stroke
 
 Run `python3 -B -m examples.timing` to inspect the mirrored tip coordinates and the [calibration](docs/timing.md). A 30° stroke takes a nominal 40 ms. Arrival still needs evidence.
+
+## Compare feedback traces
+
+Run `python3 -B -m examples.signals`. The same endpoint settles at 399 mA and trips at 400 mA. [Signal rules](docs/feedback.md) explain the order of checks and the fictional units.
