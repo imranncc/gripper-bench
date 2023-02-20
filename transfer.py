@@ -16,3 +16,17 @@ class Stacks:
         labels = [item for b in self.bins for item in b]
         if any(type(x) is not str or not x.strip() for x in labels) or len(set(labels)) != len(labels):
             raise ValueError("each block needs a unique nonblank label")
+
+    def move(self, source, target):
+        if any(type(i) is not int or not 0 <= i < len(self.bins) for i in (source, target)):
+            raise ValueError("unknown station")
+        if source == target:
+            raise ValueError("choose different stations")
+        if not self.bins[source]:
+            raise ValueError("empty source")
+        if len(self.bins[target]) == self.limit:
+            raise ValueError("full target")
+        updated = list(self.bins)
+        updated[target] += updated[source][-1:]
+        updated[source] = updated[source][:-1]
+        return Stacks(tuple(updated), self.limit)
