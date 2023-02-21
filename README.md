@@ -29,3 +29,7 @@ Run `python3 -B -m examples.timing` to inspect the mirrored tip coordinates and 
 ## Compare feedback traces
 
 Run `python3 -B -m examples.signals`. The same endpoint settles at 399 mA and trips at 400 mA. [Signal rules](docs/feedback.md) explain the order of checks and the fictional units.
+
+## Track each block
+
+Run `python3 -B -m examples.custody`. Two stacks feed one destination. A picked block belongs to the gripper until release. The [ledger contract](docs/ledger.md) covers duplicate requests and rejected moves.
