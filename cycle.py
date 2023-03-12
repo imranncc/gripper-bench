@@ -26,3 +26,20 @@ def decode(case):
     if type(sample) is not list or len(sample) != 2:
         raise ValueError("expected output turns and elapsed seconds")
     return traces
+
+
+def preflight(case, drive=Drive()):
+    traces = decode(case)
+    jaws = Jaws()
+    width = case["width_mm"]
+    target = round(jaws.contact(width), 9)
+    if width <= 0 or target <= 1:
+        raise ValueError("block needs a positive width and resolvable travel")
+    # Reject the case if nominal travel leaves no time for confirmation.
+    # Elapsed time alone can never establish a completed pick.
+    rpm = motor_rpm(drive, jaws.plate, *case["calibration"])
+    if travel_ms(drive, jaws, width, rpm) >= DEADLINE_MS:
+        return traces, target, "timing"
+    if jaws.clearance(case["post_mm"], min(90, target + 0.5)) <= 0:
+        return traces, target, "blocked"
+    return traces, target, "ready"

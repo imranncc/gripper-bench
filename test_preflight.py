@@ -13,3 +13,8 @@ class Case(unittest.TestCase):
         for field in ("close","calibration","post_mm"):
             with self.assertRaises(ValueError):
                 cycle.decode(dict(self.data, **{field:[0]}))
+
+    def test_gate(self):
+        self.assertEqual(cycle.preflight(self.data)[2],"ready")
+        self.assertEqual(cycle.preflight(dict(self.data,post_mm=[17,46,1]))[2],"blocked")
+        self.assertEqual(cycle.preflight(dict(self.data,calibration=[25,36]))[2],"timing")
