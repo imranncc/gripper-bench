@@ -43,3 +43,25 @@ def preflight(case, drive=Drive()):
     if jaws.clearance(case["post_mm"], min(90, target + 0.5)) <= 0:
         return traces, target, "blocked"
     return traces, target, "ready"
+
+
+@dataclass(frozen=True)
+class Result:
+    status: str
+    state: Ledger
+    events: tuple[str, ...]
+
+
+def replay(state, request, label, source, destination, case, drive=Drive()):
+    traces, target, status = preflight(case, drive)
+    if status != "ready":
+        return Result(status, state, ("off",))
+    pending = state.pick(request, label, source, destination)
+    close = stroke(0, target, traces["close"])
+    if not close.reached:
+        return Result("close/" + close.reason, state, close.events)
+    opened = stroke(target, 0, traces["open"])
+    events = close.events + opened.events
+    if not opened.reached:
+        return Result("hold/" + opened.reason, pending, events)
+    return Result("placed", pending.release(request), events)
