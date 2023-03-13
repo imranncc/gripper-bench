@@ -18,3 +18,11 @@ class Case(unittest.TestCase):
         self.assertEqual(cycle.preflight(self.data)[2],"ready")
         self.assertEqual(cycle.preflight(dict(self.data,post_mm=[17,46,1]))[2],"blocked")
         self.assertEqual(cycle.preflight(dict(self.data,calibration=[25,36]))[2],"timing")
+
+    def test_stop_consumption(self):
+        def moves():
+            yield "a","lime",0,1,dict(self.data,close=[])
+            self.fail("read beyond the first failure")
+        start = cycle.Ledger(cycle.Stacks((("lime",),()),1))
+        results = cycle.run_batch(start,moves())
+        self.assertEqual([r.status for r in results],["close/incomplete"])

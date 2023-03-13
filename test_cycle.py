@@ -55,6 +55,21 @@ class Cycle(unittest.TestCase):
         self.data["close"][-1][1] = 30.5
         self.assertEqual(self.run_case().status, "placed")
 
+    def test_four_moves_and_interruption(self):
+        for fault in [False, True]:
+            state = Ledger(Stacks((("blue","lime"),("rust","sand"),()),4))
+            for i, label in enumerate(("lime","sand","blue","rust")):
+                if fault and i == 2:
+                    self.data["open"][-1][-1] = 400
+                result = replay(state,str(i),label,i % 2,2,self.data)
+                state = result.state
+                if result.status != "placed":
+                    break
+            if fault:
+                self.assertEqual(state.stacks.bins, ((),("rust",),("lime","sand")))
+                self.assertEqual(state.held.label, "blue")
+            else:
+                self.assertEqual(state.stacks.bins, ((),(),("lime","sand","blue","rust")))
 
     def test_nominal_deadline(self):
         self.data["calibration"] = [25,36]
