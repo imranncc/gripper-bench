@@ -1,6 +1,24 @@
 # Gripper bench
 
-Review the pitch geometry of an external gear train. Use Python 3.10 or later from the repository root with the standard library. Run `python3 -B -m unittest discover -v` to check the examples.
+Can two gear trains fit the same plate and still turn the jaws the wrong way? Check the pitch geometry, then trace a block from its source to a gripper that may fail to release it.
+
+## Run the integrated example
+
+Use Python 3.10 or later from the repository root. The standard library is enough. No device, account or CAD software is required.
+
+```sh
+python3 -B cycle.py
+python3 -B -m unittest discover -v
+```
+
+```text
+placed | stack lime sand blue rust | held none
+hold/current | stack lime sand | held blue
+```
+
+Read the stack from bottom to top. Both runs use [the same fictional fixture](examples/cycle.json). Only the final opening current on move three changes. At 400 mA the item stays in custody and move four never starts. The [cycle contract](docs/cycle.md) explains why the same reported angle produces two outcomes.
+
+One Train model supplies both shaft spacing and signed rotation. The checked drive and pivot plate determine whether the jaw motion fits the design. Sampled feedback controls when the simulated ledger may move a block.
 
 ## Start with one train
 
@@ -33,3 +51,11 @@ Run `python3 -B -m examples.signals`. The same endpoint settles at 399 mA and tr
 ## Track each block
 
 Run `python3 -B -m examples.custody`. Two stacks feed one destination. A picked block belongs to the gripper until release. The [ledger contract](docs/ledger.md) covers duplicate requests and rejected moves.
+
+## Limits
+
+This model assumes ideal gears, planar travel, fictional electrical readings and labelled blocks. It cannot certify a physical grip, manufacturing fit or protective circuit. See [diagnosis](runbooks/replay.md) and [reporting](SECURITY.md).
+
+## Challenge the assumptions
+
+Run `python3 -B -m examples.review` for a plate tolerance study, a displaced post and three calibration observations. Run `python3 -B -m examples.faults` to see which failures leave a block at its source and which leave it held. The [reconciliation procedure](docs/ledger.md) requires an independent record of station order before accepting a delayed acknowledgement.
