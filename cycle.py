@@ -65,3 +65,35 @@ def replay(state, request, label, source, destination, case, drive=Drive()):
     if not opened.reached:
         return Result("hold/" + opened.reason, pending, events)
     return Result("placed", pending.release(request), events)
+
+
+def run_batch(state, moves):
+    """Consume no further requests after the first unresolved result."""
+    results = []
+    for request, label, source, target, case in moves:
+        result = replay(state, request, label, source, target, case)
+        results.append(result)
+        if result.status != "placed":
+            break
+        state = result.state
+    return tuple(results)
+
+
+def demo():
+    case = json.loads(Path("examples/cycle.json").read_text())
+    start = Ledger(Stacks((("blue", "lime"), ("rust", "sand"), ()), 4))
+    for fault in (False, True):
+        moves = []
+        for i, label in enumerate(("lime", "sand", "blue", "rust")):
+            data = case
+            if fault and i == 2:
+                data = dict(case, open=case["open"][:-1] + [[60,0,400]])
+            moves.append((str(i), label, i % 2, 2, data))
+        result = run_batch(start, moves)[-1]
+        state = result.state
+        held = state.held.label if state.held else "none"
+        print(f"{result.status} | stack {' '.join(state.stacks.bins[2])} | held {held}")
+
+
+if __name__ == "__main__":
+    demo()
