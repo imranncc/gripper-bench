@@ -59,3 +59,7 @@ This model assumes ideal gears, planar travel, fictional electrical readings and
 ## Challenge the assumptions
 
 Run `python3 -B -m examples.review` for a plate tolerance study, a displaced post and three calibration observations. Run `python3 -B -m examples.faults` to see which failures leave a block at its source and which leave it held. The [reconciliation procedure](docs/ledger.md) requires an independent record of station order before accepting a delayed acknowledgement.
+
+## Try an inventory check
+
+- [Idler inventory](docs/stock.md) checks which layouts fit the available parts without spending a copy twice.
